@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Suthar Harshit — Web Developer & 3D Portfolio</title>
+<meta name="description" content="3D portfolio of Suthar Harshit — web developer crafting immersive interfaces with modern web tech." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0712; --fg:#f5f1ff; --muted:#a89cc4; --card:#15102a;
+    --primary:#c66bff; --accent:#5dd6ff; --border:rgba(255,255,255,.08);
+    --gradient:linear-gradient(135deg,#c66bff 0%,#5dd6ff 100%);
+    --radial:radial-gradient(circle at 50% 50%,rgba(198,107,255,.25),transparent 70%);
+    --shadow:0 20px 60px -15px rgba(0,0,0,.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+  .gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glass{background:rgba(21,16,42,.6);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:9999px}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:24px;align-items:center;padding:12px 24px}
+  nav .logo{font-family:'Space Grotesk';font-weight:700;font-size:14px}
+  nav a.nav-link{font-size:12px;font-weight:500;color:var(--muted);transition:color .2s}
+  nav a.nav-link:hover{color:var(--fg)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;overflow:hidden}
+  #scene{position:absolute;inset:0;z-index:0}
+  .hero-fallback{position:absolute;inset:0;background:var(--radial)}
+  .hero-fallback::before,.hero-fallback::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:pulse 4s ease-in-out infinite}
+  .hero-fallback::before{top:25%;left:25%;width:200px;height:200px;background:var(--accent)}
+  .hero-fallback::after{bottom:25%;right:25%;width:240px;height:240px;background:var(--primary);animation-delay:1s}
+  @keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.7;transform:scale(1.1)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(10,7,18,.3),transparent,var(--bg));pointer-events:none}
+  .hero > *{position:relative;z-index:2}
+  .hero h1{font-size:clamp(56px,12vw,140px);font-weight:700;margin:16px 0}
+  .hero p.lead{margin:24px auto 0;max-width:520px;color:var(--muted);font-size:17px}
+  .cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:14px 24px;border-radius:9999px;font-size:14px;font-weight:500;transition:all .2s;cursor:pointer;border:none}
+  .btn-primary{background:var(--fg);color:var(--bg)}
+  .btn-primary:hover{opacity:.9}
+  .btn-ghost{background:rgba(21,16,42,.6);backdrop-filter:blur(20px);border:1px solid var(--border);color:var(--fg)}
+  .socials{margin-top:36px;display:flex;gap:20px;justify-content:center;color:var(--muted)}
+  .socials a{transition:color .2s}.socials a:hover{color:var(--fg)}
+  .scroll-arrow{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--muted);animation:bounce 2s infinite;z-index:2}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* SECTIONS */
+  section.block{padding:128px 24px;border-top:1px solid var(--border);position:relative}
+  .label{margin-bottom:16px}
+  .h2{font-size:clamp(32px,5vw,52px);font-weight:700;margin-bottom:24px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  @media(max-width:768px){.grid-2{grid-template-columns:1fr;gap:40px}}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:rgba(21,16,42,.6);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:24px}
+  .stat .num{font-family:'Space Grotesk';font-size:36px;font-weight:700;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .lbl{margin-top:8px;font-size:12px;color:var(--muted)}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+  @media(max-width:640px){.skills{grid-template-columns:1fr}}
+  .skill .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+  .skill .pct{color:var(--muted);font-family:'JetBrains Mono';font-size:11px}
+  .bar{height:6px;border-radius:9999px;background:#1f1830;overflow:hidden}
+  .bar > span{display:block;height:100%;background:var(--gradient);border-radius:9999px;width:0;transition:width 1.2s ease-out}
+
+  /* PROJECTS */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:768px){.projects{grid-template-columns:1fr}}
+  .project{position:relative;overflow:hidden;border-radius:24px;padding:32px;background:rgba(21,16,42,.6);backdrop-filter:blur(20px);border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .3s;display:block}
+  .project:hover{transform:translateY(-6px)}
+  .project::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(198,107,255,.3),rgba(93,214,255,.15));opacity:.6;transition:opacity .3s}
+  .project:hover::before{opacity:1}
+  .project > *{position:relative;z-index:1}
+  .project .top{display:flex;justify-content:space-between;margin-bottom:32px;font-family:'JetBrains Mono';font-size:11px;color:var(--muted)}
+  .project h3{font-size:24px;margin-bottom:12px}
+  .project .desc{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'JetBrains Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:9999px;border:1px solid var(--border);background:rgba(10,7,18,.4)}
+
+  /* CONTACT */
+  .contact{text-align:center;position:relative;overflow:hidden;padding-bottom:80px}
+  .contact::before{content:"";position:absolute;inset:0;background:var(--radial);z-index:-1}
+  .contact h2{font-size:clamp(40px,7vw,88px);font-weight:700;line-height:1}
+
+  /* CONTACT CARDS GRID */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    max-width:680px;
+    margin:48px auto 0;
+  }
+  @media(max-width:600px){.contact-grid{grid-template-columns:1fr}}
+
+  .contact-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:rgba(21,16,42,.75);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:20px 24px;
+    text-align:left;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+    cursor:pointer;
+    text-decoration:none;
+    color:var(--fg);
+  }
+  .contact-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(198,107,255,.4);
+    box-shadow:0 12px 40px -10px rgba(198,107,255,.25);
+  }
+  .contact-card .icon{
+    width:44px;height:44px;flex-shrink:0;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  .icon-gmail{background:linear-gradient(135deg,#ea4335,#fbbc05)}
+  .icon-insta{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .icon-github{background:linear-gradient(135deg,#333,#555)}
+  .icon-phone{background:linear-gradient(135deg,#25d366,#128c7e)}
+
+  .contact-card .info{}
+  .contact-card .c-label{font-family:'JetBrains Mono';font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:4px}
+  .contact-card .c-value{font-size:13px;font-weight:500;word-break:break-all}
+
+  footer{margin-top:80px;text-align:center;font-family:'JetBrains Mono';font-size:11px;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav class="glass">
+  <span class="logo">SH<span class="gradient-text">.</span></span>
+  <a class="nav-link" href="#about">About</a>
+  <a class="nav-link" href="#skills">Skills</a>
+  <a class="nav-link" href="#projects">Projects</a>
+  <a class="nav-link" href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <canvas id="scene"></canvas>
+  <div class="hero-fallback" id="fallback" style="display:none"></div>
+  <p class="mono">Web Developer · Portfolio 2026</p>
+  <h1>Suthar<br><span class="gradient-text">Harshit</span></h1>
+  <p class="lead">I craft immersive web experiences where code meets design. Building fast, beautiful interfaces with modern stacks.</p>
+  <div class="cta">
+    <a href="#projects" class="btn btn-primary">View Work</a>
+    <a href="#contact" class="btn btn-ghost">Contact Me</a>
+  </div>
+  <div class="socials">
+    <a href="https://github.com/harshitsuthar189-ops" target="_blank" aria-label="GitHub">GitHub</a>
+    <a href="https://instagram.com/bhavani33.33" target="_blank" aria-label="Instagram">Instagram</a>
+    <a href="mailto:harshitsuthar189@gmail.com" aria-label="Email">Email</a>
+  </div>
+  <div class="scroll-arrow">↓</div>
+</section>
+
+<section id="about" class="block">
+  <div class="container grid-2">
+    <div class="reveal">
+      <p class="mono label">01 — About</p>
+      <h2 class="h2">Curious mind,<br>pixel-perfect <span class="gradient-text">execution</span>.</h2>
+      <p style="color:var(--muted);margin-bottom:16px">Hi, I'm Harshit — a web developer who loves turning ideas into tangible, interactive digital products. I specialize in modern frontend stacks and love adding 3D and motion to make the web feel alive.</p>
+      <p style="color:var(--muted)">Currently exploring the intersection of design, performance, and 3D on the web.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">20+</div><div class="lbl">Projects shipped</div></div>
+      <div class="stat"><div class="num">3+</div><div class="lbl">Years coding</div></div>
+      <div class="stat"><div class="num">15+</div><div class="lbl">Happy clients</div></div>
+      <div class="stat"><div class="num">∞</div><div class="lbl">Cups of chai</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="block">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:64px">
+      <p class="mono label">02 — Skills</p>
+      <h2 class="h2">My <span class="gradient-text">toolkit</span></h2>
+    </div>
+    <div class="skills" id="skill-list"></div>
+  </div>
+</section>
+
+<section id="projects" class="block">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:64px">
+      <div>
+        <p class="mono label">03 — Projects</p>
+        <h2 class="h2">Selected <span class="gradient-text">work</span></h2>
+      </div>
+      <p style="color:var(--muted);max-width:320px">A handful of recent things I've built. Each one taught me something new.</p>
+    </div>
+    <div class="projects" id="project-list"></div>
+  </div>
+</section>
+
+<!-- ===== GET IN TOUCH ===== -->
+<section id="contact" class="block contact">
+  <div class="container reveal">
+    <p class="mono label">04 — Contact</p>
+    <h2>Let's build<br><span class="gradient-text">something great.</span></h2>
+    <p style="margin-top:24px;color:var(--muted);max-width:460px;margin-left:auto;margin-right:auto;font-size:15px">
+      Got a project in mind, or just want to say hi? Reach out on any platform below — I'm always open.
+    </p>
+
+    <div class="contact-grid">
+
+      <!-- Gmail -->
+      <a href="mailto:harshitsuthar189@gmail.com" class="contact-card reveal">
+        <div class="icon icon-gmail">📧</div>
+        <div class="info">
+          <div class="c-label">Gmail</div>
+          <div class="c-value">harshitsuthar189@gmail.com</div>
+        </div>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://instagram.com/bhavani33.33" target="_blank" rel="noopener" class="contact-card reveal">
+        <div class="icon icon-insta">📸</div>
+        <div class="info">
+          <div class="c-label">Instagram</div>
+          <div class="c-value">@bhavani33.33</div>
+        </div>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/harshitsuthar189-ops" target="_blank" rel="noopener" class="contact-card reveal">
+        <div class="icon icon-github">💻</div>
+        <div class="info">
+          <div class="c-label">GitHub</div>
+          <div class="c-value">harshitsuthar189-ops</div>
+        </div>
+      </a>
+
+      <!-- Phone -->
+      <a href="tel:+919978157260" class="contact-card reveal">
+        <div class="icon icon-phone">📞</div>
+        <div class="info">
+          <div class="c-label">Phone / WhatsApp</div>
+          <div class="c-value">+91 9978157260</div>
+        </div>
+      </a>
+
+    </div>
+
+    <footer>© 2026 Suthar Harshit · Built with Three.js & ❤️</footer>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ------- skills + projects ------- */
+const skills = [
+  ['HTML / CSS', 95],['JavaScript', 92],['React', 90],['TypeScript', 85],
+  ['Three.js', 80],['Tailwind CSS', 95],['Node.js', 80],['Figma', 78],
+];
+document.getElementById('skill-list').innerHTML = skills.map(([n,p])=>`
+  <div class="skill reveal">
+    <div class="row"><span>${n}</span><span class="pct">${p}%</span></div>
+    <div class="bar"><span data-w="${p}"></span></div>
+  </div>`).join('');
+
+const projects = [
+  ['Nebula Commerce','3D product showcase storefront with realtime cart and Stripe checkout.',['Next.js','Three.js','Stripe']],
+  ['Pulse Analytics','Realtime dashboard for SaaS metrics with custom chart library.',['React','D3','WebSocket']],
+  ['Drift Studio','Portfolio for a motion design studio with scroll-driven 3D scenes.',['R3F','GSAP','Sanity']],
+  ['Echo Chat','Realtime chat app with AI summarization and voice notes.',['React','Supabase','OpenAI']],
+];
+document.getElementById('project-list').innerHTML = projects.map(([t,d,tags],i)=>`
+  <a href="#" class="project reveal">
+    <div class="top"><span>0${i+1}</span><span>↗</span></div>
+    <h3>${t}</h3><p class="desc">${d}</p>
+    <div class="tags">${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+  </a>`).join('');
+
+/* ------- reveal on scroll ------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar > span').forEach(b=>b.style.width=b.dataset.w+'%');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ------- 3D scene ------- */
+const canvas = document.getElementById('scene');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch(e){ canvas.style.display='none'; document.getElementById('fallback').style.display='block'; }
+
+if(renderer){
+  const hero = canvas.parentElement;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, hero.clientWidth/hero.clientHeight, 0.1, 100);
+  camera.position.z = 5;
+
+  function resize(){
+    renderer.setSize(hero.clientWidth, hero.clientHeight, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    camera.aspect = hero.clientWidth/hero.clientHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  scene.add(new THREE.AmbientLight(0xffffff, .4));
+  const d = new THREE.DirectionalLight(0xc66bff, 1.2); d.position.set(5,5,5); scene.add(d);
+  const p = new THREE.PointLight(0x5dd6ff, 2); p.position.set(-5,-3,-2); scene.add(p);
+
+  // stars
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(1500*3);
+  for(let i=0;i<starPos.length;i++) starPos[i]=(Math.random()-.5)*60;
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos,3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xffffff, size:.03}));
+  scene.add(stars);
+
+  // central sphere
+  const sphere = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.4, 6),
+    new THREE.MeshStandardMaterial({color:0xc66bff, metalness:.85, roughness:.15})
+  );
+  scene.add(sphere);
+
+  // tori
+  const tori = [
+    {pos:[-2.5, 1.2, -1], color:0x5dd6ff},
+    {pos:[ 2.5,-1.2, -1], color:0xc66bff},
+    {pos:[ 2.2, 1.5, -2], color:0xffb86b},
+  ].map(t=>{
+    const m = new THREE.Mesh(
+      new THREE.TorusGeometry(.4,.13,24,64),
+      new THREE.MeshStandardMaterial({color:t.color, metalness:.9, roughness:.15})
+    );
+    m.position.set(...t.pos); scene.add(m); return m;
+  });
+
+  const clock = new THREE.Clock();
+  function loop(){
+    const t = clock.getElapsedTime();
+    sphere.rotation.x = t*.15; sphere.rotation.y = t*.2;
+    sphere.position.y = Math.sin(t*1.4)*.15;
+    tori.forEach((m,i)=>{ m.rotation.x = t*.4 + i; m.rotation.z = t*.25; m.position.y += Math.sin(t*2 + i)*.002; });
+    stars.rotation.y = t*.02;
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
+
